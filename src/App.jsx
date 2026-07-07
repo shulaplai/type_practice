@@ -1,0 +1,26 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ThemeProvider, CssBaseline } from '@mui/material';
+import theme from './theme.js';
+import Layout from './components/Layout.jsx';
+import HomePage from './pages/HomePage.jsx';
+import PracticePage from './pages/PracticePage.jsx';
+import TestPage from './pages/TestPage.jsx';
+import ClassicalPage from './pages/ClassicalPage.jsx';
+
+export default function App() {
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/test" element={<TestPage />} />
+            <Route path="/classical" element={<ClassicalPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ThemeProvider>
+  );
+}

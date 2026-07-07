@@ -1,0 +1,121 @@
+import { useNavigate } from 'react-router-dom';
+import { Box, Card, CardContent, Typography, Button, Grid } from '@mui/material';
+import EditNoteIcon from '@mui/icons-material/EditNote';
+import QuizIcon from '@mui/icons-material/Quiz';
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
+
+const modes = [
+  {
+    path: '/practice',
+    icon: <EditNoteIcon sx={{ fontSize: 64, color: 'primary.main' }} />,
+    title: '練習模式',
+    subtitle: '跟住打',
+    description: '睇住拼音提示，跟住打出來。適合初學者熟悉粵拼輸入。',
+    features: ['顯示拼音提示', '正確自動跳下一題', '錯誤可以重試'],
+    color: '#B5343A',
+  },
+  {
+    path: '/test',
+    icon: <QuizIcon sx={{ fontSize: 64, color: 'secondary.main' }} />,
+    title: '測驗模式',
+    subtitle: '做 Task',
+    description: '冇拼音提示，靠自己記憶打出正確粵拼。挑戰自己！',
+    features: ['冇拼音提示', '提交後顯示對錯', '顯示正確答案'],
+    color: '#C8922A',
+  },
+  {
+    path: '/classical',
+    icon: <AutoStoriesIcon sx={{ fontSize: 64, color: '#2E7D32' }} />,
+    title: '古文模式',
+    subtitle: '逐字解鎖',
+    description: '顯示成篇古文同粵拼，逐個字打啱就會解鎖亮起。由頭打到尾！',
+    features: ['顯示全文及拼音', '逐字解鎖機制', '字卡亮起動畫'],
+    color: '#2E7D32',
+  },
+];
+
+export default function HomePage() {
+  const navigate = useNavigate();
+
+  return (
+    <Box>
+      <Typography
+        variant="h4"
+        sx={{
+          textAlign: 'center',
+          mb: 1,
+          fontFamily: '"Noto Serif TC", serif',
+          fontWeight: 700,
+        }}
+      >
+        🀄 粵拼打字練習
+      </Typography>
+      <Typography
+        variant="body1"
+        sx={{
+          textAlign: 'center',
+          mb: 4,
+          color: 'text.secondary',
+          maxWidth: 500,
+          mx: 'auto',
+        }}
+      >
+        透過唐詩學習廣東話拼音，提升粵拼輸入能力。選擇一個模式開始練習啦！
+      </Typography>
+
+      <Grid container spacing={3} sx={{ maxWidth: 800, mx: 'auto' }}>
+        {modes.map((mode) => (
+          <Grid item xs={12} sm={6} md={4} key={mode.path}>
+            <Card
+              sx={{
+                height: '100%',
+                cursor: 'pointer',
+                borderTop: `4px solid ${mode.color}`,
+              }}
+              onClick={() => navigate(mode.path)}
+            >
+              <CardContent sx={{ textAlign: 'center', py: 4 }}>
+                <Box sx={{ mb: 2 }}>{mode.icon}</Box>
+                <Typography variant="h5" fontWeight={700} gutterBottom>
+                  {mode.title}
+                </Typography>
+                <Typography
+                  variant="subtitle1"
+                  color="text.secondary"
+                  gutterBottom
+                >
+                  {mode.subtitle}
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  {mode.description}
+                </Typography>
+                <Box sx={{ textAlign: 'left', display: 'inline-block' }}>
+                  {mode.features.map((f) => (
+                    <Typography key={f} variant="body2" sx={{ mb: 0.5 }}>
+                      ✓ {f}
+                    </Typography>
+                  ))}
+                </Box>
+                <Button
+                  variant="contained"
+                  size="large"
+                  sx={{
+                    mt: 3,
+                    backgroundColor: mode.color,
+                    '&:hover': { backgroundColor: mode.color, filter: 'brightness(0.9)' },
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(mode.path);
+                  }}
+                >
+                  開始{mode.title}
+                </Button>
+              </CardContent>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+    </Box>
+  );
+}
