@@ -21,12 +21,14 @@ import HomeIcon from '@mui/icons-material/Home';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
+import CreateIcon from '@mui/icons-material/Create';
 
 const navItems = [
   { label: '首頁', path: '/', icon: <HomeIcon /> },
   { label: '練習模式', path: '/practice', icon: <EditNoteIcon /> },
   { label: '測驗模式', path: '/test', icon: <QuizIcon /> },
   { label: '古文模式', path: '/classical', icon: <AutoStoriesIcon /> },
+  { label: '自訂模式', path: '/custom', icon: <CreateIcon /> },
 ];
 
 export default function Layout() {
