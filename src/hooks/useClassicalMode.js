@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useMemo } from 'react';
+import { useState, useCallback, useRef, useMemo, useEffect } from 'react';
 import classicalTexts from '../data/classicalTexts.js';
 import { normalizeJyutping } from '../utils/jyutping.js';
 
@@ -12,6 +12,15 @@ function shuffle(array) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+/**
+ * Check if a character is punctuation that should be auto-skipped.
+ * Handles both Chinese and English punctuation marks.
+ */
+function isPunctuation(ch) {
+  if (!ch) return false;
+  return /^[，。？！、；：「」『』""''.,!?;:\s]$/.test(ch);
 }
 
 /**
@@ -58,7 +67,18 @@ export default function useClassicalMode() {
    * Submit answer for the current character
    */
   const submitAnswer = useCallback(() => {
-    if (!currentChar || result !== null) return;
+    if (result !== null) return;
+
+    // Auto-skip punctuation — treat as instantly correct
+    if (isPunctuation(currentChar?.char)) {
+      setResult('correct');
+      setScore((s) => ({ ...s, correct: s.correct + 1 }));
+      setUnlockedUpTo(charIndex);
+      setUserInput('');
+      return;
+    }
+
+    if (!currentChar || !currentChar.jyutping) return;
 
     const normalizedInput = normalizeJyutping(userInput);
     const normalizedAnswer = normalizeJyutping(currentChar.jyutping);
@@ -79,7 +99,14 @@ export default function useClassicalMode() {
   const nextChar = useCallback(() => {
     if (!currentText) return;
 
-    const nextIdx = charIndex + 1;
+    // Find next non-punctuation character index
+    let nextIdx = charIndex + 1;
+    while (nextIdx < currentText.characters.length && isPunctuation(currentText.characters[nextIdx]?.char)) {
+      // Auto-unlock punctuation as we skip over it
+      setUnlockedUpTo(nextIdx);
+      nextIdx++;
+    }
+
     if (nextIdx < currentText.characters.length) {
       setCharIndex(nextIdx);
     } else {
@@ -89,12 +116,41 @@ export default function useClassicalMode() {
         setTextIndex(nextTextIdx);
         setCharIndex(0);
         setUnlockedUpTo(-1);
+        // Check if first char of new text is punctuation
+        const firstChars = queueRef.current[nextTextIdx]?.characters || [];
+        let firstValidIdx = 0;
+        while (firstValidIdx < firstChars.length && isPunctuation(firstChars[firstValidIdx]?.char)) {
+          firstValidIdx++;
+        }
+        if (firstValidIdx > 0) setUnlockedUpTo(firstValidIdx - 1);
+        if (firstValidIdx < firstChars.length) setCharIndex(firstValidIdx);
       }
       // isAllComplete will become true if no more texts
     }
     setResult(null);
     setUserInput('');
   }, [charIndex, textIndex, currentText]);
+
+  /**
+   * Auto-detect: submit instantly when input matches, or auto-skip punctuation
+   */
+  useEffect(() => {
+    if (result === null && currentChar) {
+      // Auto-skip punctuation immediately
+      if (isPunctuation(currentChar.char)) {
+        submitAnswer();
+        return;
+      }
+      // Normal auto-detect on exact match
+      if (userInput.trim() && currentChar.jyutping) {
+        const normalizedInput = normalizeJyutping(userInput);
+        const normalizedAnswer = normalizeJyutping(currentChar.jyutping);
+        if (normalizedInput === normalizedAnswer) {
+          submitAnswer();
+        }
+      }
+    }
+  }, [userInput, currentChar, result, submitAnswer]);
 
   /**
    * Retry current character after wrong answer
