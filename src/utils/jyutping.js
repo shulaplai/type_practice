@@ -3,14 +3,13 @@
  * - lowercase
  * - trim whitespace
  * - collapse multiple spaces
- * - keep only alphanumeric, space, and basic punctuation
+ * - remove ALL punctuation (only keep letters, digits, spaces)
  */
 export function normalizeJyutping(str) {
   return str
     .trim()
     .toLowerCase()
-    .replace(/；/g, ' ')
-    .replace(/;/g, ' ')
+    .replace(/[；;]/g, ' ')
     .replace(/\s+/g, ' ')
-    .replace(/[^a-z0-9 ,.?!/-]/g, '');
+    .replace(/[^\w\s]/g, '');  // strip all non-word, non-space characters
 }
