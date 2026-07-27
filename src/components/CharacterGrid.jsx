@@ -1,20 +1,45 @@
-import { Box, Typography, Paper } from '@mui/material';
+import { useState } from 'react';
+import {
+  Box, Typography, Paper, Dialog, DialogTitle, DialogContent,
+  DialogActions, Button, TextField, IconButton, Tooltip,
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 
 /**
- * Display all characters of a classical text as a grid of character cards.
- * Each card shows the Chinese character + Jyutping below.
+ * Check if a character is punctuation (same helper as useClassicalMode).
+ */
+function isPunctuation(ch) {
+  if (!ch) return false;
+  return /^[，。？！、；：「」『』""''.,!?;:\s]$/.test(ch);
+}
+
+/**
+ * Display characters of a text as a grid of character cards.
  *
- * States:
- * - locked: dimmed, low opacity (not yet reached)
- * - current: golden pulsing border, highlighted background (the one user needs to type)
- * - unlocked: bright green glow (correctly typed)
- *
- * @param {object}   text          - classical text object { title, author, dynasty, characters }
+ * @param {object}   text          - { title, author, dynasty, characters: [{ char, jyutping }] }
  * @param {number}   currentIndex  - which character user is currently on
  * @param {number}   unlockedUpTo  - all indices <= this are unlocked (-1 = none)
+ * @param {boolean}  [editable]    - if true, cards show edit button for Jyutping correction
+ * @param {function} [onEdit]      - (index, newJyutping) => void — called when user saves edit
  */
-export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
+export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editable, onEdit }) {
+  const [editingIndex, setEditingIndex] = useState(null);
+  const [editValue, setEditValue] = useState('');
+
   if (!text) return null;
+
+  const handleOpenEdit = (idx, currentJyutping) => {
+    setEditingIndex(idx);
+    setEditValue(currentJyutping || '');
+  };
+
+  const handleSaveEdit = () => {
+    if (onEdit && editingIndex !== null) {
+      onEdit(editingIndex, editValue.trim());
+    }
+    setEditingIndex(null);
+    setEditValue('');
+  };
 
   return (
     <Paper
@@ -37,7 +62,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
           letterSpacing: '0.05em',
         }}
       >
-        {text.title} — {text.author}（{text.dynasty}）
+        {text.title ? `${text.title} — ${text.author}（${text.dynasty}）` : '自訂文字'}
       </Typography>
 
       {/* Character Grid */}
@@ -50,9 +75,11 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
         }}
       >
         {text.characters.map((ch, idx) => {
-          const isUnlocked = idx <= unlockedUpTo;
+          const isPunct = isPunctuation(ch.char);
+          // Punctuation is always "unlocked" — never requires typing
+          const isUnlocked = isPunct || idx <= unlockedUpTo;
           const isCurrent = idx === currentIndex;
-          const isPunctuation = /[，。？！、；：]/.test(ch.char);
+          const needsJyutping = !isPunct && !ch.jyutping;
 
           return (
             <Box
@@ -66,6 +93,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
                 minHeight: { xs: 64, md: 72 },
                 p: 0.5,
                 borderRadius: 1.5,
+                position: 'relative',
                 transition: 'all 0.3s ease',
                 backgroundColor: isCurrent
                   ? 'rgba(200, 146, 42, 0.12)'
@@ -87,15 +115,38 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
                     boxShadow: '0 0 0 3px #C8922A, 0 0 20px rgba(200, 146, 42, 0.7)',
                   },
                 },
-                // Scroll current character into view hint (just a visual indicator)
                 transform: isCurrent ? 'scale(1.08)' : 'scale(1)',
               }}
             >
+              {/* Edit button (only in editable mode, only for non-punctuation) */}
+              {editable && !isPunct && (
+                <Tooltip title="修改粵拼">
+                  <IconButton
+                    size="small"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenEdit(idx, ch.jyutping);
+                    }}
+                    sx={{
+                      position: 'absolute',
+                      top: -4,
+                      right: -4,
+                      p: 0.2,
+                      backgroundColor: 'background.paper',
+                      boxShadow: 1,
+                      '&:hover': { backgroundColor: 'action.hover' },
+                    }}
+                  >
+                    <EditIcon sx={{ fontSize: 14 }} />
+                  </IconButton>
+                </Tooltip>
+              )}
+
               {/* Chinese character */}
               <Typography
                 sx={{
                   fontSize: { xs: '1.2rem', md: '1.4rem' },
-                  fontWeight: isPunctuation ? 400 : 600,
+                  fontWeight: isPunct ? 400 : 600,
                   fontFamily: '"Noto Serif TC", "PMingLiU", serif',
                   lineHeight: 1.3,
                   color: isUnlocked
@@ -109,28 +160,31 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
               </Typography>
 
               {/* Jyutping below (not shown for punctuation) */}
-              {!isPunctuation && (
+              {!isPunct && (
                 <Typography
                   sx={{
                     fontSize: { xs: '0.55rem', md: '0.65rem' },
                     fontFamily: '"Courier New", monospace',
-                    color: isUnlocked
-                      ? 'success.dark'
-                      : isCurrent
-                        ? 'secondary.dark'
-                        : 'text.disabled',
+                    color: needsJyutping
+                      ? 'error.main'
+                      : isUnlocked
+                        ? 'success.dark'
+                        : isCurrent
+                          ? 'secondary.dark'
+                          : 'text.disabled',
                     mt: 0.2,
                     letterSpacing: '0.02em',
                     textAlign: 'center',
                     lineHeight: 1.2,
+                    fontWeight: needsJyutping ? 700 : 400,
                   }}
                 >
-                  {ch.jyutping}
+                  {ch.jyutping || '?'}
                 </Typography>
               )}
 
               {/* Punctuation gets simplified display */}
-              {isPunctuation && (
+              {isPunct && (
                 <Typography
                   sx={{
                     fontSize: '0.55rem',
@@ -138,7 +192,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
                     mt: 0,
                   }}
                 >
-                  {ch.jyutping}
+                  —
                 </Typography>
               )}
             </Box>
@@ -166,9 +220,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
               boxShadow: '0 0 6px rgba(200, 146, 42, 0.5)',
             }}
           />
-          <Typography variant="caption" color="text.secondary">
-            當前
-          </Typography>
+          <Typography variant="caption" color="text.secondary">當前</Typography>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Box
@@ -179,9 +231,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
               backgroundColor: 'rgba(46, 125, 50, 0.5)',
             }}
           />
-          <Typography variant="caption" color="text.secondary">
-            已解鎖
-          </Typography>
+          <Typography variant="caption" color="text.secondary">已解鎖</Typography>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <Box
@@ -192,11 +242,38 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo }) {
               backgroundColor: 'rgba(0, 0, 0, 0.12)',
             }}
           />
-          <Typography variant="caption" color="text.secondary">
-            未解鎖
-          </Typography>
+          <Typography variant="caption" color="text.secondary">未解鎖</Typography>
         </Box>
       </Box>
+
+      {/* Edit Jyutping Dialog */}
+      <Dialog open={editingIndex !== null} onClose={() => setEditingIndex(null)} maxWidth="xs" fullWidth>
+        <DialogTitle>修改粵拼</DialogTitle>
+        <DialogContent>
+          <Typography variant="h4" sx={{ textAlign: 'center', mb: 2, fontFamily: '"Noto Serif TC", serif' }}>
+            {editingIndex !== null ? text.characters[editingIndex]?.char : ''}
+          </Typography>
+          <TextField
+            autoFocus
+            fullWidth
+            label="粵拼"
+            value={editValue}
+            onChange={(e) => setEditValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') handleSaveEdit();
+            }}
+            inputProps={{
+              style: { fontFamily: '"Courier New", monospace', fontSize: '1.2rem' },
+            }}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setEditingIndex(null)}>取消</Button>
+          <Button onClick={handleSaveEdit} variant="contained" disabled={!editValue.trim()}>
+            儲存
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Paper>
   );
 }
