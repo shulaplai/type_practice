@@ -123,7 +123,7 @@ export default function useCustomMode() {
       setUnlockedUpTo(charIndex);
     } else {
       setResult('incorrect');
-      setScore((s) => ({ ...s, incorrect: s.correct + 1 }));
+      setScore((s) => ({ ...s, incorrect: s.incorrect + 1 }));
     }
   }, [currentChar, userInput, result, charIndex]);
 
