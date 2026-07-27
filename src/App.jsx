@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage.jsx';
 import PracticePage from './pages/PracticePage.jsx';
 import TestPage from './pages/TestPage.jsx';
 import ClassicalPage from './pages/ClassicalPage.jsx';
+import CustomPage from './pages/CustomPage.jsx';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/test" element={<TestPage />} />
             <Route path="/classical" element={<ClassicalPage />} />
+            <Route path="/custom" element={<CustomPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

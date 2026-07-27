@@ -3,6 +3,7 @@ import { Box, Card, CardContent, Typography, Button, Grid } from '@mui/material'
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
+import CreateIcon from '@mui/icons-material/Create';
 
 const modes = [
   {
@@ -31,6 +32,15 @@ const modes = [
     description: '顯示成篇古文同粵拼，逐個字打啱就會解鎖亮起。由頭打到尾！',
     features: ['顯示全文及拼音', '逐字解鎖機制', '字卡亮起動畫'],
     color: '#2E7D32',
+  },
+  {
+    path: '/custom',
+    icon: <CreateIcon sx={{ fontSize: 64, color: '#6A1B9A' }} />,
+    title: '自訂模式',
+    subtitle: '自己文字',
+    description: '貼上你想要練習嘅中文文字，自動轉粵拼，逐字解鎖練習！',
+    features: ['貼上文字自動轉粵拼', '支援修改多音字', '逐字解鎖玩法'],
+    color: '#6A1B9A',
   },
 ];
 
@@ -63,9 +73,9 @@ export default function HomePage() {
         透過唐詩學習廣東話拼音，提升粵拼輸入能力。選擇一個模式開始練習啦！
       </Typography>
 
-      <Grid container spacing={3} sx={{ maxWidth: 800, mx: 'auto' }}>
+      <Grid container spacing={3} sx={{ maxWidth: 1000, mx: 'auto' }}>
         {modes.map((mode) => (
-          <Grid item xs={12} sm={6} md={4} key={mode.path}>
+          <Grid item xs={12} sm={6} md={3} key={mode.path}>
             <Card
               sx={{
                 height: '100%',
