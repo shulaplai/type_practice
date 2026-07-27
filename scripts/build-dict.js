@@ -1,11 +1,11 @@
 /**
- * Build Jyutping dictionary from project data files.
+ * Build Jyutping dictionary from multiple data sources.
  * Run: node scripts/build-dict.js
  * Output: src/data/jyutpingDict.js
  *
- * Sources:
- * 1. Project's own poems.js + classicalTexts.js
- * 2. Curated common character list as fallback
+ * Sources (priority order):
+ * 1. Project's own poems.js + classicalTexts.js (authoritative)
+ * 2. External cantonese.json (29,000+ character-to-Jyutping mappings)
  */
 
 import fs from 'fs';
@@ -62,37 +62,32 @@ extractFromClassical(classicalTexts);
 const fromProjectCount = Object.keys(dict).length;
 console.log(`Extracted ${fromProjectCount} unique characters from poems + classical texts`);
 
-// 2. Supplement with curated common characters (most frequent Chinese characters)
-// These are high-frequency characters that may not appear in the poem/classical data
-const commonChars = [
-  "的", "一", "是", "在", "不", "了", "有", "和", "人", "這",
-  "中", "大", "為", "上", "個", "國", "我", "以", "要", "他",
-  "時", "來", "用", "們", "生", "到", "作", "地", "於", "出",
-  "會", "可", "也", "你", "對", "就", "下", "能", "子", "說",
-  "而", "自", "年", "得", "過", "後", "多", "小", "心",
-];
+// 2. Supplement with external Jyutping dictionary (cantonese.json)
+// Source: 29,000+ character-to-Jyutping mappings
+// For characters with multiple readings, take the first (most common) one
+const externalDictPath = '/Users/laishulap/Downloads/cantonese.json';
+let externalDict = {};
 
-const commonCharJyutping = {
-  "的": "dik1", "一": "jat1", "是": "si6", "在": "zoi6", "不": "bat1",
-  "了": "liu5", "有": "jau5", "和": "wo4", "人": "jan4", "這": "ze2",
-  "中": "zung1", "大": "daai6", "為": "wai4", "上": "soeng6", "個": "go3",
-  "國": "gwok3", "我": "ngo5", "以": "ji5", "要": "jiu3", "他": "taa1",
-  "時": "si4", "來": "loi4", "用": "jung6", "們": "mun4", "生": "sang1",
-  "到": "dou3", "作": "zok3", "地": "dei6", "於": "jyu1", "出": "ceot1",
-  "會": "wui5", "可": "ho2", "也": "jaa5", "你": "nei5", "對": "deoi3",
-  "就": "zau6", "下": "haa6", "能": "nang4", "子": "zi2", "說": "syut3",
-  "而": "ji4", "自": "zi6", "年": "nin4", "得": "dak1", "過": "gwo3",
-  "後": "hau6", "多": "do1", "小": "siu2", "心": "sam1",
-};
+if (fs.existsSync(externalDictPath)) {
+  const raw = JSON.parse(fs.readFileSync(externalDictPath, 'utf-8'));
+  for (const [ch, readings] of Object.entries(raw)) {
+    if (Array.isArray(readings) && readings.length > 0 && !PUNCT_RE.test(ch)) {
+      externalDict[ch] = readings[0]; // first reading = most common
+    }
+  }
+  console.log(`Loaded ${Object.keys(externalDict).length} entries from cantonese.json`);
+} else {
+  console.log('cantonese.json not found — skipping external dictionary');
+}
 
 let supplementalCount = 0;
-for (const ch of commonChars) {
-  if (!dict[ch] && commonCharJyutping[ch]) {
-    dict[ch] = commonCharJyutping[ch];
+for (const [ch, jp] of Object.entries(externalDict)) {
+  if (!dict[ch]) {
+    dict[ch] = jp;
     supplementalCount++;
   }
 }
-console.log(`Added ${supplementalCount} common characters not found in project data`);
+console.log(`Added ${supplementalCount} characters from external dictionary not in project data`);
 
 // Sort keys for predictable output
 const sorted = Object.keys(dict).sort();
@@ -112,7 +107,7 @@ const content = `/**
  * users can correct during the preview phase.
  *
  * Source: compiled from project poem/classical text data,
- * supplemented with curated common characters.
+ * supplemented with external Jyutping dictionary.
  *
  * Entries: ${totalEntries}
  */
