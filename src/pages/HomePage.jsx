@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Box, Card, CardContent, Typography, Button, Grid } from '@mui/material';
+import { Box, Card, CardContent, Typography, Button } from '@mui/material';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
@@ -73,33 +73,51 @@ export default function HomePage() {
         透過唐詩學習廣東話拼音，提升粵拼輸入能力。選擇一個模式開始練習啦！
       </Typography>
 
-      <Grid container spacing={3} sx={{ maxWidth: 1000, mx: 'auto' }}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
+          gap: 3,
+          maxWidth: 1000,
+          mx: 'auto',
+        }}
+      >
         {modes.map((mode) => (
-          <Grid item xs={12} sm={6} md={3} key={mode.path}>
-            <Card
+          <Card
+            key={mode.path}
+            sx={{
+              display: 'flex',
+              flexDirection: 'column',
+              cursor: 'pointer',
+              borderTop: `4px solid ${mode.color}`,
+            }}
+            onClick={() => navigate(mode.path)}
+          >
+            <CardContent
               sx={{
-                height: '100%',
-                cursor: 'pointer',
-                borderTop: `4px solid ${mode.color}`,
+                textAlign: 'center',
+                py: 4,
+                display: 'flex',
+                flexDirection: 'column',
+                flex: 1,
               }}
-              onClick={() => navigate(mode.path)}
             >
-              <CardContent sx={{ textAlign: 'center', py: 4 }}>
-                <Box sx={{ mb: 2 }}>{mode.icon}</Box>
-                <Typography variant="h5" fontWeight={700} gutterBottom>
-                  {mode.title}
-                </Typography>
-                <Typography
-                  variant="subtitle1"
-                  color="text.secondary"
-                  gutterBottom
-                >
-                  {mode.subtitle}
-                </Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                  {mode.description}
-                </Typography>
-                <Box sx={{ textAlign: 'left', display: 'inline-block' }}>
+              <Box sx={{ mb: 2 }}>{mode.icon}</Box>
+              <Typography variant="h5" fontWeight={700} gutterBottom>
+                {mode.title}
+              </Typography>
+              <Typography
+                variant="subtitle1"
+                color="text.secondary"
+                gutterBottom
+              >
+                {mode.subtitle}
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                {mode.description}
+              </Typography>
+              <Box sx={{ mt: 'auto' }}>
+                <Box sx={{ textAlign: 'center' }}>
                   {mode.features.map((f) => (
                     <Typography key={f} variant="body2" sx={{ mb: 0.5 }}>
                       ✓ {f}
@@ -121,11 +139,11 @@ export default function HomePage() {
                 >
                   開始{mode.title}
                 </Button>
-              </CardContent>
-            </Card>
-          </Grid>
+              </Box>
+            </CardContent>
+          </Card>
         ))}
-      </Grid>
+      </Box>
     </Box>
   );
 }
