@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import jyutpingDict from '../data/jyutpingDict.js';
 import { normalizeJyutping } from '../utils/jyutping.js';
+import { recordCharError } from '../utils/errorBank.js';
 
 /**
  * Check if a character is punctuation that should be auto-skipped.
@@ -124,6 +125,7 @@ export default function useCustomMode() {
     } else {
       setResult('incorrect');
       setScore((s) => ({ ...s, incorrect: s.incorrect + 1 }));
+      recordCharError(currentChar.char, currentChar.jyutping, userInput);
     }
   }, [currentChar, userInput, result, charIndex]);
 

@@ -22,6 +22,8 @@ import EditNoteIcon from '@mui/icons-material/EditNote';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import CreateIcon from '@mui/icons-material/Create';
+import HeadphonesIcon from '@mui/icons-material/Headphones';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 
 const navItems = [
   { label: '首頁', path: '/', icon: <HomeIcon /> },
@@ -29,6 +31,8 @@ const navItems = [
   { label: '測驗模式', path: '/test', icon: <QuizIcon /> },
   { label: '古文模式', path: '/classical', icon: <AutoStoriesIcon /> },
   { label: '自訂模式', path: '/custom', icon: <CreateIcon /> },
+  { label: '聽寫模式', path: '/dictation', icon: <HeadphonesIcon /> },
+  { label: '複習模式', path: '/review', icon: <MenuBookIcon /> },
 ];
 
 export default function Layout() {
@@ -77,7 +81,7 @@ export default function Layout() {
           )}
 
           {!isMobile && (
-            <Box sx={{ display: 'flex', gap: 1 }}>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
               {navItems.map((item) => (
                 <Button
                   key={item.path}

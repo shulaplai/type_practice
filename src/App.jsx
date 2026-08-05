@@ -7,6 +7,8 @@ import PracticePage from './pages/PracticePage.jsx';
 import TestPage from './pages/TestPage.jsx';
 import ClassicalPage from './pages/ClassicalPage.jsx';
 import CustomPage from './pages/CustomPage.jsx';
+import DictationPage from './pages/DictationPage.jsx';
+import ReviewPage from './pages/ReviewPage.jsx';
 
 export default function App() {
   return (
@@ -20,6 +22,8 @@ export default function App() {
             <Route path="/test" element={<TestPage />} />
             <Route path="/classical" element={<ClassicalPage />} />
             <Route path="/custom" element={<CustomPage />} />
+            <Route path="/dictation" element={<DictationPage />} />
+            <Route path="/review" element={<ReviewPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

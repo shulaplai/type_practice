@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from 'react';
 import poems from '../data/poems.js';
 import { normalizeJyutping } from '../utils/jyutping.js';
+import { recordLineErrors } from '../utils/errorBank.js';
 
 /**
  * Fisher-Yates shuffle
@@ -62,6 +63,8 @@ export default function usePoemQueue() {
       setResult('incorrect');
       setScore((s) => ({ ...s, incorrect: s.incorrect + 1 }));
       setSubmittedInput(userInput);
+      // Best-effort per-character diff so wrong chars land in the error bank
+      recordLineErrors(currentLine.chinese, currentLine.jyutping, userInput);
     }
   }, [currentLine, userInput, result]);
 

@@ -21,8 +21,9 @@ function isPunctuation(ch) {
  * @param {number}   unlockedUpTo  - all indices <= this are unlocked (-1 = none)
  * @param {boolean}  [editable]    - if true, cards show edit button for Jyutping correction
  * @param {function} [onEdit]      - (index, newJyutping) => void — called when user saves edit
+ * @param {object}   [counts]      - { char: number } — optional per-char badge count (e.g. error bank)
  */
-export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editable, onEdit }) {
+export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editable, onEdit, counts }) {
   const [editingIndex, setEditingIndex] = useState(null);
   const [editValue, setEditValue] = useState('');
 
@@ -62,7 +63,9 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editab
           letterSpacing: '0.05em',
         }}
       >
-        {text.title ? `${text.title} — ${text.author}（${text.dynasty}）` : '自訂文字'}
+        {text.title
+          ? `${text.title}${text.author ? ` — ${text.author}（${text.dynasty}）` : ''}`
+          : '自訂文字'}
       </Typography>
 
       {/* Character Grid */}
@@ -140,6 +143,30 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editab
                     <EditIcon sx={{ fontSize: 14 }} />
                   </IconButton>
                 </Tooltip>
+              )}
+
+              {/* Count badge (optional, e.g. error-bank overview) */}
+              {counts && counts[ch.char] != null && (
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    top: -4,
+                    left: -4,
+                    minWidth: 18,
+                    height: 18,
+                    px: 0.4,
+                    borderRadius: 9,
+                    backgroundColor: '#B5343A',
+                    color: '#fff',
+                    fontSize: '0.6rem',
+                    fontWeight: 700,
+                    lineHeight: '18px',
+                    textAlign: 'center',
+                    boxShadow: 1,
+                  }}
+                >
+                  {counts[ch.char]}
+                </Box>
               )}
 
               {/* Chinese character */}

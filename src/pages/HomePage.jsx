@@ -4,6 +4,8 @@ import EditNoteIcon from '@mui/icons-material/EditNote';
 import QuizIcon from '@mui/icons-material/Quiz';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import CreateIcon from '@mui/icons-material/Create';
+import HeadphonesIcon from '@mui/icons-material/Headphones';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 
 const modes = [
   {
@@ -42,6 +44,24 @@ const modes = [
     features: ['貼上文字自動轉粵拼', '支援修改多音字', '逐字解鎖玩法'],
     color: '#6A1B9A',
   },
+  {
+    path: '/dictation',
+    icon: <HeadphonesIcon sx={{ fontSize: 64, color: '#1565C0' }} />,
+    title: '聽寫模式',
+    subtitle: '聽住打',
+    description: '聽住廣東話讀音，打出正確粵拼。冇得睇字，最考耳仔！',
+    features: ['廣東話語音朗讀', '支援慢速重播', '答完先揭曉答案'],
+    color: '#1565C0',
+  },
+  {
+    path: '/review',
+    icon: <MenuBookIcon sx={{ fontSize: 64, color: '#6D4C41' }} />,
+    title: '複習模式',
+    subtitle: '錯字簿',
+    description: '自動收集各模式打錯嘅字，重點複習自己最弱嗰啲字。',
+    features: ['自動記錄錯字', '按錯次數排序', '逐字複習解鎖'],
+    color: '#6D4C41',
+  },
 ];
 
 export default function HomePage() {
@@ -76,7 +96,7 @@ export default function HomePage() {
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
+          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' },
           gap: 3,
           maxWidth: 1000,
           mx: 'auto',

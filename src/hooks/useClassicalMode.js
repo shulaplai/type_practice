@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useMemo, useEffect } from 'react';
 import classicalTexts from '../data/classicalTexts.js';
 import { normalizeJyutping } from '../utils/jyutping.js';
+import { recordCharError } from '../utils/errorBank.js';
 
 /**
  * Fisher-Yates shuffle
@@ -90,6 +91,7 @@ export default function useClassicalMode() {
     } else {
       setResult('incorrect');
       setScore((s) => ({ ...s, incorrect: s.incorrect + 1 }));
+      recordCharError(currentChar.char, currentChar.jyutping, userInput);
     }
   }, [currentChar, userInput, result, charIndex]);
 
