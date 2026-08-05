@@ -27,12 +27,12 @@ import MenuBookIcon from '@mui/icons-material/MenuBook';
 
 const navItems = [
   { label: '首頁', path: '/', icon: <HomeIcon /> },
-  { label: '練習模式', path: '/practice', icon: <EditNoteIcon /> },
-  { label: '測驗模式', path: '/test', icon: <QuizIcon /> },
-  { label: '古文模式', path: '/classical', icon: <AutoStoriesIcon /> },
-  { label: '自訂模式', path: '/custom', icon: <CreateIcon /> },
-  { label: '聽寫模式', path: '/dictation', icon: <HeadphonesIcon /> },
-  { label: '複習模式', path: '/review', icon: <MenuBookIcon /> },
+  { label: '練習', path: '/practice', icon: <EditNoteIcon /> },
+  { label: '測驗', path: '/test', icon: <QuizIcon /> },
+  { label: '古文', path: '/classical', icon: <AutoStoriesIcon /> },
+  { label: '自訂', path: '/custom', icon: <CreateIcon /> },
+  { label: '聽寫', path: '/dictation', icon: <HeadphonesIcon /> },
+  { label: '複習', path: '/review', icon: <MenuBookIcon /> },
 ];
 
 export default function Layout() {

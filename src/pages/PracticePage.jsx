@@ -10,6 +10,7 @@ import { normalizeJyutping } from '../utils/jyutping.js';
 import PoemCard from '../components/PoemCard.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function PracticePage() {
   const navigate = useNavigate();
@@ -25,6 +26,7 @@ export default function PracticePage() {
     retry,
     progress,
     isQueueFinished,
+    score,
     resetQueue,
   } = usePoemQueue();
 
@@ -79,6 +81,7 @@ export default function PracticePage() {
           <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
             涵蓋咗 {progress.totalPoems} 首唐詩，好叻呀！💪
           </Typography>
+          <ErrorBankCta wrongCount={score.incorrect} />
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
               variant="contained"

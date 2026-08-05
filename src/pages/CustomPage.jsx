@@ -14,6 +14,7 @@ import { normalizeJyutping } from '../utils/jyutping.js';
 import CharacterGrid from '../components/CharacterGrid.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function CustomPage() {
   const navigate = useNavigate();
@@ -216,6 +217,8 @@ export default function CustomPage() {
             currentPoemLines: characters.length,
             currentLineInPoem: charIndex + 1,
           }}
+          unit="個字"
+          sectionLabel="自訂"
         />
 
         <Box sx={{ display: 'flex', gap: 2, flexDirection: { xs: 'column', md: 'row' } }}>
@@ -389,6 +392,7 @@ export default function CustomPage() {
                 ? '唔錯！繼續練習就會越好！💪'
                 : '加油！多練習就會進步㗎喇！📚'}
           </Typography>
+          <ErrorBankCta wrongCount={score.incorrect} />
 
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button

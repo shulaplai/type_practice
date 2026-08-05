@@ -16,6 +16,8 @@ import { normalizeJyutping } from '../utils/jyutping.js';
 import CharacterGrid from '../components/CharacterGrid.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import JyutpingText from '../components/JyutpingText.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function ReviewPage() {
   const navigate = useNavigate();
@@ -129,6 +131,7 @@ export default function ReviewPage() {
               </Box>
             </Box>
           </Box>
+          <ErrorBankCta wrongCount={score.incorrect} />
 
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
@@ -280,6 +283,8 @@ export default function ReviewPage() {
           currentLineInPoem: progress.currentCharInText,
           currentPoemLines: progress.currentTextChars,
         }}
+        unit="個字"
+        sectionLabel="本輪"
       />
 
       <Grid container spacing={2}>
@@ -388,7 +393,7 @@ export default function ReviewPage() {
                       mb: 2,
                     }}
                   >
-                    {currentChar?.jyutping}
+                    <JyutpingText jyutping={currentChar?.jyutping} />
                   </Typography>
                   <Button
                     variant="outlined"

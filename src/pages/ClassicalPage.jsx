@@ -10,6 +10,8 @@ import { normalizeJyutping } from '../utils/jyutping.js';
 import CharacterGrid from '../components/CharacterGrid.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import JyutpingText from '../components/JyutpingText.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function ClassicalPage() {
   const navigate = useNavigate();
@@ -113,6 +115,7 @@ export default function ClassicalPage() {
               </Box>
             </Box>
           </Box>
+          <ErrorBankCta wrongCount={score.incorrect} />
 
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
@@ -149,6 +152,8 @@ export default function ClassicalPage() {
           currentLineInPoem: progress.currentCharInText,
           currentPoemLines: progress.currentTextChars,
         }}
+        unit="個字"
+        sectionLabel="古文"
       />
 
       <Grid container spacing={2}>
@@ -220,7 +225,7 @@ export default function ClassicalPage() {
                       fontWeight: 600,
                     }}
                   >
-                    💡 {currentChar.jyutping}
+                    💡 <JyutpingText jyutping={currentChar.jyutping} />
                   </Typography>
                 </Box>
               </Box>
@@ -284,7 +289,7 @@ export default function ClassicalPage() {
                       mb: 2,
                     }}
                   >
-                    {currentChar?.jyutping}
+                    <JyutpingText jyutping={currentChar?.jyutping} />
                   </Typography>
                   <Button
                     variant="outlined"

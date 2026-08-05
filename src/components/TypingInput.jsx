@@ -26,7 +26,7 @@ export default function TypingInput({ value, onChange, onSubmit, disabled, isErr
       onKeyDown={handleKeyDown}
       disabled={disabled}
       error={isError}
-      placeholder="喺呢度輸入粵拼..."
+      placeholder="輸入粵拼（例：jyut6 ping3）"
       variant="outlined"
       inputProps={{
         lang: 'en',
@@ -39,6 +39,10 @@ export default function TypingInput({ value, onChange, onSubmit, disabled, isErr
           letterSpacing: '0.08em',
           padding: '14px 16px',
         },
+      }}
+      helperText="用空格或分號分開音節，聲調用數字 1-6"
+      FormHelperTextProps={{
+        sx: { fontSize: '0.8rem', color: 'text.secondary', mt: 0.5 },
       }}
       sx={{
         mb: 2,

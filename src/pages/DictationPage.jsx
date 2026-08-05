@@ -15,6 +15,7 @@ import { normalizeJyutping } from '../utils/jyutping.js';
 import PoemCard from '../components/PoemCard.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function DictationPage() {
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ export default function DictationPage() {
     retry,
     progress,
     isQueueFinished,
+    score,
     resetQueue,
   } = usePoemQueue();
 
@@ -120,6 +122,7 @@ export default function DictationPage() {
           <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
             耳仔同手都鍛煉到，好叻呀！👂
           </Typography>
+          <ErrorBankCta wrongCount={score.incorrect} />
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
               variant="contained"

@@ -4,6 +4,7 @@ import {
   DialogActions, Button, TextField, IconButton, Tooltip,
 } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
+import JyutpingText from './JyutpingText.jsx';
 
 /**
  * Check if a character is punctuation (same helper as useClassicalMode).
@@ -206,7 +207,7 @@ export default function CharacterGrid({ text, currentIndex, unlockedUpTo, editab
                     fontWeight: needsJyutping ? 700 : 400,
                   }}
                 >
-                  {ch.jyutping || '?'}
+                  <JyutpingText jyutping={ch.jyutping} />
                 </Typography>
               )}
 

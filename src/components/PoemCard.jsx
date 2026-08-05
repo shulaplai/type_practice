@@ -1,4 +1,5 @@
 import { Box, Typography, Paper, Grow } from '@mui/material';
+import JyutpingText from './JyutpingText.jsx';
 
 /**
  * Display a poem line with optional Jyutping hint.
@@ -73,7 +74,7 @@ export default function PoemCard({ poem, line, showHint, lineKey }) {
                 letterSpacing: '0.1em',
               }}
             >
-              💡 {line.jyutping}
+              💡 <JyutpingText jyutping={line.jyutping} />
             </Typography>
           </Box>
         </Grow>

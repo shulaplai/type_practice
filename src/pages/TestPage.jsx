@@ -10,6 +10,7 @@ import PoemCard from '../components/PoemCard.jsx';
 import TypingInput from '../components/TypingInput.jsx';
 import FeedbackArea from '../components/FeedbackArea.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
+import ErrorBankCta from '../components/ErrorBankCta.jsx';
 
 export default function TestPage() {
   const navigate = useNavigate();
@@ -109,6 +110,7 @@ export default function TestPage() {
                 ? '唔錯！繼續練習，你會越來越好㗎！💪'
                 : '加油！多啲練習就會進步㗎喇！📚'}
           </Typography>
+          <ErrorBankCta wrongCount={score.incorrect} />
 
           <Box sx={{ display: 'flex', gap: 2, justifyContent: 'center', flexWrap: 'wrap' }}>
             <Button
